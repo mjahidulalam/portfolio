@@ -16,9 +16,9 @@
         </script>
 
 
-        <meta name="description" content="Jahidul Alam — Simulation Consultant and Operations Research professional focused on optimization, simulation modeling, and data-driven decision-making.">
+        <meta name="description" content="Jahidul Alam — Data Scientist in Toronto working with simulation, optimization, and digital twins.">
         <meta property="og:title" content="Jahidul Alam">
-        <meta property="og:description" content="Simulation Consultant and Operations Research professional focused on optimization, simulation modeling, and data-driven decision-making.">
+        <meta property="og:description" content="Data Scientist in Toronto working with simulation, optimization, and digital twins.">
         <meta property="og:type" content="website">
 
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%235b8dee'/><line x1='50' y1='8' x2='50' y2='92' stroke='rgba(255,255,255,0.3)' stroke-width='1.5'/><text x='27' y='72' font-family='Georgia,serif' font-size='58' font-weight='700' fill='white'>J</text><text x='53' y='72' font-family='Georgia,serif' font-size='58' font-weight='700' fill='white'>A</text></svg>">
@@ -50,6 +50,11 @@
                 <a href="#education">Education</a>
                 <a href="#contact">Contact</a>
             </div>
+            <button id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="right">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
 
         <div id="about"></div>
@@ -75,11 +80,20 @@
             } else {
                 document.getElementById("arrow").style.transform = "rotate(360deg)"
             }
-            console.log(rotation)
-            console.log(scroll_position)
         });
 
-                const sections = ['about', 'experience', 'projects', 'research', 'education', 'contact'];
+        // mobile hamburger menu
+        const navbar = document.querySelector('.navbar');
+        const menuToggle = document.getElementById('menu-toggle');
+        function setMenu(open) {
+            navbar.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', open);
+        }
+        menuToggle.addEventListener('click', () => setMenu(!navbar.classList.contains('open')));
+        document.querySelectorAll('.navbar #right a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('click', e => { if (!navbar.contains(e.target)) setMenu(false); });
+
+        const sections = ['about', 'experience', 'projects', 'research', 'education', 'contact'];
 
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {

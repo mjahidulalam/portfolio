@@ -70,6 +70,14 @@ h1{
     margin-top: 2vh;
 }
 
+.intro-body .city{
+    color: indigo;
+    font-weight: bold;
+    text-decoration: underline wavy tomato;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
 .navbar{
     height: 8vh;
     z-index: 1;
@@ -104,6 +112,11 @@ h1{
 
 .navbar #right a.active {
     color: rgb(149, 0, 255);
+}
+
+/* hamburger button: only shown on mobile */
+#menu-toggle {
+    display: none;
 }
 
 /* ──────────────────────────────────────────────────── Long Card ──────────────────────────────────────────────────── */
@@ -528,11 +541,192 @@ h1{
 }
 
 /* ──────────────────────────────────────────────────── Responsive ──────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-    nav ul { display: none; }
-    .card { grid-template-columns: 1fr; gap: 0.5rem; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-    nav { padding: 1rem 1.2rem; }
-    main { padding: 0 1.2rem; }
+@media (max-width: 768px) {
+    html, body { overflow-x: hidden; }
+
+    /* sections can be taller than the screen on phones, so don't force snapping */
+    body, html {
+        scroll-snap-type: y proximity;
+    }
+
+    .centered-container {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    /* nav */
+    /* nav: fixed to the top, links collapse into a hamburger menu */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3.5rem;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar #left img {
+        width: 1.4rem;
+        margin-left: 0;
+    }
+
+    .navbar #right {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: white;
+        padding: 0.5rem 0 1rem;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.open #right {
+        display: flex;
+    }
+
+    .navbar #right a {
+        padding: 0.7rem 14px;
+        font-size: 1.1rem;
+    }
+
+    #menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0.5rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    #menu-toggle span {
+        display: block;
+        height: 2px;
+        background: #222;
+        border-radius: 2px;
+        transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .navbar.open #menu-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar.open #menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar.open #menu-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* nav is fixed now, so the hero takes the full screen */
+    .intro-body {
+        height: 100vh;
+    }
+
+    /* hero */
+    .intro-body h1 {
+        font-size: clamp(2.2rem, 15vw, 4rem);
+    }
+
+    .intro-body h2 {
+        font-size: clamp(1rem, 4.4vw, 1.4rem);
+        width: 100%;
+        margin-top: 1.5vh;
+    }
+
+    /* about */
+    .about-body .row {
+        flex-direction: column;
+    }
+
+    .about-body p {
+        font-size: 1rem;
+        padding-right: 0;
+    }
+
+    .about-body .about-text,
+    .about-body .about-list {
+        width: 100%;
+    }
+
+    .about-body .about-list {
+        flex-direction: column;
+    }
+
+    .about-body .about-list ul {
+        font-size: clamp(1.6rem, 9vw, 2.6rem);
+        padding: 1vh 0;
+        margin-top: 3vh;
+        margin-bottom: 0;
+        width: 100%;
+        flex: none;
+    }
+
+    .about-body .about-list ul li {
+        margin-top: -8px;
+        letter-spacing: -0.12rem;
+    }
+
+    /* experience / education / research cards */
+    .card-item {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .card-details {
+        width: 100%;
+        padding-right: 0;
+    }
+
+    .card-details p {
+        min-width: 0;
+    }
+
+    .card-hint {
+        position: static;
+        margin-top: 0.4rem;
+    }
+
+    .edu-role-row {
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+    }
+
+    /* projects */
+    .work-body .card {
+        width: 100%;
+        height: auto;
+        float: none;
+    }
+
+    .work-body .card .body-subtext {
+        position: static;
+        margin-top: 1rem;
+    }
+
+    /* contact */
+    .contact-cards {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .contact-card {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .contact-body p.contact-intro {
+        font-size: 1rem;
+        padding-right: 0;
+    }
 }
