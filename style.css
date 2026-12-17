@@ -189,6 +189,7 @@ h1{
     /* position: -webkit-sticky; */
     top: 0;
     box-sizing: border-box;
+    flex-wrap: nowrap;
     transition: background-color 0.4s ease, color 0.4s ease;
 }
 
@@ -211,8 +212,8 @@ h1{
 }
 
 .navbar #right a{
-    padding-right: 30px;
-    font-size: 25px;
+    padding-right: clamp(14px, 2.6vw, 30px);
+    font-size: clamp(17px, 2.5vw, 25px);
     font-family: 'Bricolage Grotesque', sans-serif;
     font-weight: bold;
     text-decoration: none;
@@ -772,8 +773,14 @@ a:hover .ar { transform: translateX(4px); }
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);   /* email needs the most room */
     gap: var(--card-gap);
+}
+
+/* narrower screens: email on its own row, LinkedIn and GitHub side by side, so nothing breaks mid-word */
+@media (max-width: 1000px) {
+    .contact-cards { grid-template-columns: 1fr 1fr; }
+    .contact-cards > li:first-child { grid-column: 1 / -1; }
 }
 
 .contact-card {

@@ -116,7 +116,7 @@
                 <div class="rv about-grid">
                     <div class="about-main">
                         <p class="eyebrow">01 / About</p>
-                        <h1 class="sec-title">About<span class="dot">.</span></h1>
+                        <h1 class="sec-title">About me<span class="dot">.</span></h1>
                         <p class="lead">I like solving complex decision-making problems through optimization, analytics, and computational modeling.</p>
                         <p class="copy">My work focuses on designing practical solutions for real-world systems, from simulation-driven analysis to algorithm development and large-scale optimization.</p>
                         <p class="copy">I enjoy tackling challenging problems, learning across diverse projects, and building solutions that turn data into smarter decisions.</p>
@@ -149,7 +149,7 @@
                     <li class="rv job job-now dk">
                         <div class="job-when">
                             <span class="now-pill">&#9679; NOW</span>
-                            <p>Nov 2026 &mdash;<br>Present</p>
+                            <p>Nov 2026 &mdash; <br>Present</p>
                         </div>
                         <div class="job-what">
                             <div><h3>Sr. Simulation Scientist</h3><a class="job-co" href="https://fulfillmentiq.com/" target="_blank" rel="noreferrer">Fulfillment IQ <span class="ar">&rarr;</span></a></div>
@@ -158,7 +158,7 @@
                         </div>
                     </li>
                     <li class="rv job">
-                        <div class="job-when"><p>Jan 2024 &mdash;<br>Oct 2026</p>
+                        <div class="job-when"><p>Jan 2024 &mdash; <br>Oct 2026</p>
                         </div>
                         <div class="job-what">
                             <div><h3>Simulation Consultant</h3><a class="job-co" href="https://www.simwell.io/" target="_blank" rel="noreferrer">Simwell <span class="ar">&rarr;</span></a></div>
@@ -167,7 +167,7 @@
                         </div>
                     </li>
                     <li class="rv job">
-                        <div class="job-when"><p>Oct 2022 &mdash;<br>Jan 2024</p>
+                        <div class="job-when"><p>Oct 2022 &mdash; <br>Jan 2024</p>
                         </div>
                         <div class="job-what">
                             <div><h3>Simulation and Operations Analyst</h3><a class="job-co" href="https://misim.ca/" target="_blank" rel="noreferrer">MISIM <span class="ar">&rarr;</span></a></div>
@@ -176,7 +176,7 @@
                         </div>
                     </li>
                     <li class="rv job">
-                        <div class="job-when"><p>Jun 2020 &mdash;<br>Jul 2022</p>
+                        <div class="job-when"><p>Jun 2020 &mdash; <br>Jul 2022</p>
                         </div>
                         <div class="job-what">
                             <div><h3>Research Assistant</h3><a class="job-co" href="https://www.concordia.ca/" target="_blank" rel="noreferrer">Concordia University <span class="ar">&rarr;</span></a></div>
@@ -185,7 +185,7 @@
                         </div>
                     </li>
                     <li class="rv job">
-                        <div class="job-when"><p>Nov 2018 &mdash;<br>Aug 2019</p>
+                        <div class="job-when"><p>Nov 2018 &mdash; <br>Aug 2019</p>
                         </div>
                         <div class="job-what">
                             <div><h3>Plant Operator</h3><a class="job-co" href="https://qatarcool.com/qa/" target="_blank" rel="noreferrer">QatarCool <span class="ar">&rarr;</span></a></div>
@@ -201,7 +201,7 @@
             <div class="sec"><div class="wrap">
                 <div class="rv sec-head">
                     <p class="eyebrow">03 / Projects</p>
-                    <h1 class="sec-title">Projects<span class="dot">.</span></h1>
+                    <h1 class="sec-title">Personal projects<span class="dot">.</span></h1>
                 </div>
                 <div class="proj-list">
 
@@ -441,6 +441,17 @@
             const cw = document.querySelector('.cw');
             const words = ['simulation.', 'optimization.', 'digital twins.'];
 
+            // reserve room for the longest word (in em, so it follows font-size changes) so the line never reflows
+            document.fonts.ready.then(function reserveCycleWidth() {
+                const cycle = cw.parentElement;
+                const fs = parseFloat(getComputedStyle(cw).fontSize);
+                const keep = cw.textContent;
+                let max = 0;
+                words.forEach(w => { cw.textContent = w; max = Math.max(max, cw.getBoundingClientRect().width); });
+                cw.textContent = keep;
+                cycle.style.minWidth = (max / fs + 0.05).toFixed(3) + 'em';
+            });
+
             function startCycle() {
                 let i = 0, anim = null;
                 setInterval(() => {
@@ -500,7 +511,7 @@
                 svg.setAttribute('width', w);
                 svg.setAttribute('height', ht);
                 // the drawing box is taller than the line (ascenders/descender), so let it overhang
-                svg.style.margin = '-' + Math.round(ht * 0.06) + 'px 0 -' + Math.round(ht * 0.36) + 'px';
+                svg.style.margin = '-' + Math.round(ht * 0.06) + 'px 0 -' + Math.round(ht * 0.3) + 'px';
                 svg.setAttribute('aria-hidden', 'true');
                 const g = document.createElementNS(NS, 'g');
                 g.setAttribute('transform', 'translate(12 0) skewX(-12)');
